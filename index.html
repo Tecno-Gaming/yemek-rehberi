@@ -42,6 +42,7 @@
       var h=document.createElement("h3");h.textContent=y.ad;
       var s=document.createElement("small");s.textContent=y.bolge;
       var p=document.createElement("p");p.textContent=y.ozet;
+      if(y.gorsel){var im=document.createElement("img");im.className="kart-gorsel";im.src=y.gorsel;im.alt=y.ad;im.loading="lazy";im.onerror=function(){im.remove()};a.appendChild(im)}
       a.appendChild(h);a.appendChild(s);a.appendChild(p);liste.appendChild(a);
     });
     bos.hidden=n>0;
