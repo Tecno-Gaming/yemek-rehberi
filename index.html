@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍲</text></svg>">
+<title>Yemek Rehberi | Türk Mutfağından Yemekler</title>
+<meta name="description" content="Türk mutfağından yemekleri tanıtan rehber: tarifler, hikâyeler ve servis önerileri.">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1 class="uzun" style="margin-top:2rem">Yemek Rehberi</h1>
+    <p class="lead">Türk mutfağından yemekler, tarifleri ve hikâyeleriyle.</p>
+    <input class="search" id="ara" type="search" placeholder="Yemek ara..." aria-label="Yemek ara">
+  </div>
+</header>
+<main>
+  <section><div class="wrap">
+    <div class="grid" id="liste"></div>
+    <p class="bos" id="bos" hidden>Aradığın yemeği bulamadım.</p>
+  </div></section>
+</main>
+<footer><div class="wrap"><span id="say"></span></div></footer>
+<script src="yemekler.js"></script>
+<script>
+(function(){
+  var liste=document.getElementById("liste"),bos=document.getElementById("bos");
+  document.getElementById("say").textContent=YEMEKLER.length+" yemek";
+  function norm(s){return s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i")}
+  function ciz(q){
+    liste.textContent="";var n=0;q=norm(q||"");
+    YEMEKLER.forEach(function(y){
+      if(q&&norm(y.ad+" "+y.bolge).indexOf(q)<0)return;
+      n++;
+      var a=document.createElement("a");a.className="card";a.href="yemek.html?yemek="+encodeURIComponent(y.id);
+      a.style.setProperty("--c",y.renk);a.style.setProperty("--v",y.vurgu);
+      var h=document.createElement("h3");h.textContent=y.ad;
+      var s=document.createElement("small");s.textContent=y.bolge;
+      var p=document.createElement("p");p.textContent=y.ozet;
+      a.appendChild(h);a.appendChild(s);a.appendChild(p);liste.appendChild(a);
+    });
+    bos.hidden=n>0;
+  }
+  document.getElementById("ara").addEventListener("input",function(e){ciz(e.target.value)});
+  ciz("");
+})();
+</script>
+</body>
+</html>
