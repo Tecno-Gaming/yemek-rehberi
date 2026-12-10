@@ -24,7 +24,9 @@
   w.appendChild(el("p","lead",y.ozet));
   var f=el("div","facts");f.appendChild(el("span",null,y.bolge));
   y.rozetler.forEach(function(t){f.appendChild(el("span",null,t))});
-  w.appendChild(f);hero.appendChild(w);app.appendChild(hero);
+  w.appendChild(f);
+  if(y.gorsel){var im=el("img","kapak");im.src=y.gorsel;im.alt=y.ad;im.onerror=function(){im.remove()};w.appendChild(im)}
+  hero.appendChild(w);app.appendChild(hero);
 
   var main=el("main");
 
