@@ -1,0 +1,1 @@
+Bu klasörde, yüklenen Van Geleneksel Yemek Tarifleri belgesinden çıkarılan 45 yemeğin görselleri bulunur.\nHer görsel, yemekler.js içindeki ilgili tarifin gorsel alanına bağlanmıştır.\n
